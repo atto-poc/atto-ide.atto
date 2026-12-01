@@ -41,3 +41,26 @@ Use typed operations, explicit state ownership, bounded queues and replaceable I
 
 Layout: `src/` domain/adapters, `tests/` fixtures, `formal/` models, `bench/` workloads, `docs/` evidence. See [spec](https://github.com/atto-lang/atto-spec) and [POC conformance](https://github.com/atto-poc/atto-poc-conformance).
 <!-- /atto-poc-roadmap-v1 -->
+
+<!-- atto-poc-implementation-v2 -->
+## Detailed implementation design (proposed)
+
+**Components:** Workspace actor, AttoIndex adapter, diagnostics store, editor/LSP adapter. Explicit ownership, typed interfaces and bounded queues.
+
+### Algorithm and implementation order
+Start with synthetic workspace and source edits, use revision-tagged compiler/index results and cancel stale work; link debugger/profiler only via documented interfaces.
+
+### Executable acceptance workload
+Edit file while old diagnostic request runs, verify only current revision displayed; compare symbol lookup to clean index.
+
+### Formal obligations
+Revision consistency, stale result rejection and workspace isolation. Document bounds, assumptions and counterexamples.
+
+### Benchmark
+Diagnostic latency, incremental work and memory. Pin source/compiler SHAs, workload and executed runner; measure allocations and peak memory.
+
+### Delivery gates
+1. Deterministic Atto fixture and negative tests.
+2. Actual guest integration and bounded-resource/failure tests.
+3. Formal checks and applicable backend parity; report unsupported and NOT_EXECUTED explicitly. AOT and zero-guest-GC require measured evidence.
+<!-- /atto-poc-implementation-v2 -->
