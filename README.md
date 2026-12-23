@@ -1,6 +1,7 @@
 # atto-ide.atto
 
 Atto desktop IDE that integrates existing semantic indexing, coverage, debugger and profiler tools.
+Please see github.com/atto-studio which is written mostly in Rust - whereas atto-ide.atto is in atto!
 
 ## Proof of concept
 
